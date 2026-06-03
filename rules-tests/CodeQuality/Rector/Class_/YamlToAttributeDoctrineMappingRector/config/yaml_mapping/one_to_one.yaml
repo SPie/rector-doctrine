@@ -1,0 +1,24 @@
+Rector\Doctrine\Tests\CodeQuality\Rector\Class_\YamlToAttributeDoctrineMappingRector\Fixture\OneToOne:
+    oneToOne:
+        owningWithJoinColumn:
+            targetEntity: App\SomeTargetEntity
+            inversedBy: opposite
+            cascade: ['persist', 'remove']
+            joinColumn:
+                name: target_id
+                referencedColumnName: id
+        owningWithJoinColumns:
+            targetEntity: App\SomeTargetEntity
+            inversedBy: opposite
+            joinColumns:
+                first_id:
+                    referencedColumnName: id
+                second_id:
+                    referencedColumnName: id
+        owningWithOrphanRemoval:
+            targetEntity: App\SomeTargetEntity
+            fetch: EAGER
+            orphanRemoval: true
+        inverseSide:
+            targetEntity: App\SomeTargetEntity
+            mappedBy: owningWithJoinColumn

@@ -20,6 +20,7 @@ use Rector\Doctrine\CodeQuality\AttributeTransformer\PropertyAttributeTransforme
 use Rector\Doctrine\CodeQuality\AttributeTransformer\PropertyAttributeTransformer\ManyToManyAttributeTransformer;
 use Rector\Doctrine\CodeQuality\AttributeTransformer\PropertyAttributeTransformer\ManyToOneAttributeTransformer;
 use Rector\Doctrine\CodeQuality\AttributeTransformer\PropertyAttributeTransformer\OneToManyAttributeTransformer;
+use Rector\Doctrine\CodeQuality\AttributeTransformer\PropertyAttributeTransformer\OneToOneAttributeTransformer;
 use Rector\Doctrine\CodeQuality\AttributeTransformer\PropertyAttributeTransformer\OrderByAttributeTransformer;
 use Rector\Doctrine\CodeQuality\AttributeTransformer\YamlToAttributeTransformer;
 use Rector\Doctrine\CodeQuality\Contract\ClassAttributeTransformerInterface;
@@ -46,6 +47,7 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->singleton(ManyToManyAttributeTransformer::class);
     $rectorConfig->singleton(ManyToOneAttributeTransformer::class);
     $rectorConfig->singleton(OneToManyAttributeTransformer::class);
+    $rectorConfig->singleton(OneToOneAttributeTransformer::class);
     $rectorConfig->singleton(JoinTableAttributeTransformer::class);
     $rectorConfig->singleton(JoinColumnAttributeTransformer::class);
     $rectorConfig->singleton(InverseJoinColumnAttributeTransformer::class);

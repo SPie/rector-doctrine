@@ -74,6 +74,15 @@ final class EntityMapping
     /**
      * @return array<string, mixed>|null
      */
+    public function matchOneToOnePropertyMapping(Property|Param $property): ?array
+    {
+        $propertyName = $this->getPropertyName($property);
+        return $this->entityMapping['oneToOne'][$propertyName] ?? null;
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
     public function matchOneToManyPropertyMapping(Property|Param $property): ?array
     {
         $propertyName = $this->getPropertyName($property);

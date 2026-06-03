@@ -30,7 +30,11 @@ final readonly class JoinColumnAttributeTransformer implements PropertyAttribute
             $property,
             $entityMapping->matchManyToOnePropertyMapping($property)
         );
-        return $hasChangedManyToMany || $hasChangedManyToOne;
+        $hasChangedOneToOne = $this->transformMapping(
+            $property,
+            $entityMapping->matchOneToOnePropertyMapping($property)
+        );
+        return $hasChangedManyToMany || $hasChangedManyToOne || $hasChangedOneToOne;
     }
 
     public function getClassName(): string
